@@ -365,12 +365,15 @@ def sanitize_date(datestr: str) -> str:
         try:
             num = int(num.strip())
         except ValueError:
-            if num == '':
+            if num.strip() == '':
                 num = 0
             else:
                 break
         if num or (num == 0 and date):
             date.append(num)
+    if len(date) > 3:
+        # More than year, month and day: not a date we can sanitize
+        return ""
     date.reverse()
     return ("", "%04d", "%04d-%02d", "%04d-%02d-%02d")[len(date)] % tuple(date)
 

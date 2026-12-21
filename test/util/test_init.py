@@ -237,6 +237,16 @@ class SanitizeDateTest(PicardTestCase):
         self.assertEqual(util.sanitize_date("0000-02"), "0000-02")
         self.assertEqual(util.sanitize_date("--23"), "0000-00-23")
 
+    def test_whitespace_only_parts(self):
+        # Parts containing only whitespace are treated like empty parts
+        self.assertEqual(util.sanitize_date("1980-  -  "), "1980")
+        self.assertEqual(util.sanitize_date("1980-02- "), "1980-02")
+        self.assertEqual(util.sanitize_date(" -  -23"), "0000-00-23")
+
+    def test_too_many_parts(self):
+        # Must not raise IndexError
+        self.assertEqual(util.sanitize_date("2006-02-23-01"), "")
+
     def test_incorrect(self):
         self.assertNotEqual(util.sanitize_date("2006--02"), "2006")
         self.assertNotEqual(util.sanitize_date("2006.03.02"), "2006-03-02")
